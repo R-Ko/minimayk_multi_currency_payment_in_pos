@@ -1,0 +1,123 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* minimayk_multi_currency_payment_in_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240327\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-26 00:34+0000\n"
+"PO-Revision-Date: 2025-08-26 00:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model_terms:ir.ui.view,arch_db:minimayk_multi_currency_payment_in_pos.res_config_settings_view_form
+msgid ""
+"<span class=\"o_form_label\">Multi Currency per\n"
+"                                Session\n"
+"                            </span>"
+msgstr ""
+"<span class=\"o_form_label\">Multi monedas por\n"
+"                                sesión\n"
+"                            </span>"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model_terms:ir.ui.view,arch_db:minimayk_multi_currency_payment_in_pos.res_config_settings_view_form
+msgid "Allow to do payments in multiple currencies"
+msgstr "Permitir realizar pagos en múltiples monedas"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model,name:minimayk_multi_currency_payment_in_pos.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configuración"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,field_description:minimayk_multi_currency_payment_in_pos.field_res_config_settings__currency_ids
+msgid "Currencies"
+msgstr "Monedas"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,field_description:minimayk_multi_currency_payment_in_pos.field_pos_config__currency_ids
+#: model:ir.model.fields,help:minimayk_multi_currency_payment_in_pos.field_pos_config__currency_ids
+msgid "Currency"
+msgstr "Divisa"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,field_description:minimayk_multi_currency_payment_in_pos.field_pos_payment__currency_amount
+msgid "Currency Amount"
+msgstr "Cantidad de monedas"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,help:minimayk_multi_currency_payment_in_pos.field_pos_payment__currency_amount
+msgid "Currency amount settings."
+msgstr "Configuración de importe de moneda."
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,help:minimayk_multi_currency_payment_in_pos.field_pos_payment__payment_currency
+msgid "Currency in POS settings."
+msgstr "Moneda en la configuración del POS."
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model_terms:ir.ui.view,arch_db:minimayk_multi_currency_payment_in_pos.res_config_settings_view_form
+msgid "Employees can select the multi currencies."
+msgstr "Los empleados pueden seleccionar las monedas múltiples."
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,field_description:minimayk_multi_currency_payment_in_pos.field_res_config_settings__enable_currency
+msgid "Enable Currency"
+msgstr "Habilitar moneda"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,field_description:minimayk_multi_currency_payment_in_pos.field_pos_config__enable_multicurrency
+msgid "Enable multi currency"
+msgstr "Habilitar múltiples monedas"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,help:minimayk_multi_currency_payment_in_pos.field_res_config_settings__enable_currency
+msgid "Enable or disable currency for this POS configuration."
+msgstr "Habilitar o deshabilitar la moneda para esta configuración de POS."
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,help:minimayk_multi_currency_payment_in_pos.field_pos_config__enable_multicurrency
+msgid "Enable the multi currency"
+msgstr "Habilitar la multimoneda"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model_terms:ir.ui.view,arch_db:minimayk_multi_currency_payment_in_pos.res_config_settings_view_form
+msgid "Multi Currency"
+msgstr "Multi moneda"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,field_description:minimayk_multi_currency_payment_in_pos.field_pos_payment__payment_currency
+msgid "Payment Currency"
+msgstr "Moneda de pago"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model,name:minimayk_multi_currency_payment_in_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configuración del TPV"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model,name:minimayk_multi_currency_payment_in_pos.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Pedidos en el punto de venta"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model,name:minimayk_multi_currency_payment_in_pos.model_pos_payment
+msgid "Point of Sale Payments"
+msgstr "Pagos en el punto de venta"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model,name:minimayk_multi_currency_payment_in_pos.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Sesión de punto de venta"
+
+#. module: minimayk_multi_currency_payment_in_pos
+#: model:ir.model.fields,help:minimayk_multi_currency_payment_in_pos.field_res_config_settings__currency_ids
+msgid "The list of currencies supported by this Point of Sale configuration."
+msgstr "La lista de monedas admitidas por esta configuración de punto de venta."

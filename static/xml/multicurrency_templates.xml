@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="POS_multi_currency.PaymentScreenTop"
+        t-inherit="point_of_sale.PaymentScreenTop"
+        t-inherit-mode="extension"
+        owl="1">
+            <xpath expr="//div[contains(@class, 'top-content')]" position="after">
+                <t t-if="pos.config.enable_multicurrency">
+                    <div class="pos_multicurrency d-flex align-items-center ps-2">
+                        <h3 class="mb-0 me-2">Multicurrency</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="multi_currency_check"
+                                t-on-change="show_options"/>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </t>
+            </xpath>
+    </t>
+
+    <t t-name="POS_multi_currency.PaymentScreenButtons"
+       t-inherit="point_of_sale.PaymentScreenButtons"
+       t-inherit-mode="extension"
+       owl="1">
+        <xpath expr="//div[contains(@class, 'payment-buttons')]" position="after">
+            <div class="multicurrency_container"
+                 t-att-class="{'d-none': !state.showCurrencyContainer}">
+                <div>
+                    <h3>Select Currency</h3>
+                    <select class="currency_list" t-on-change="compute_currency">
+                        <option value="">Choose</option>
+                        <t t-foreach="state.currencies" t-as="currency" t-key="currency.id">
+                            <option t-att-value="currency.id" t-esc="currency.display_name"/>
+                        </t>
+                    </select>
+                </div>
+                <div class="conversion_container mt-3" 
+                     t-att-class="{'d-none': !state.showConversion}">
+                    <div>
+                        <h3>Currency Conversion</h3>
+                    </div>
+                    <div>
+                        <div class="rate_string" t-esc="state.current_currency.rate_string"/>
+                        <div>Total Amount = <span class="total_amount" t-esc="state.convertedTotal"/></div>
+                    </div>
+                    <div class="mt-2">
+                        <label>Payment Amount In <span t-esc="state.current_currency.name"/></label>
+                        <input type="number" class="multicurrency_input form-control"
+                               t-model="state.inputAmount"/>
+                    </div>
+                    <div class="button addpayment mt-3"
+                         t-on-click="multi_currency_payment_line">
+                        <div >
+                            Add Payment
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="point_of_sale.PaymentScreenPaymentLines"
+       t-inherit="point_of_sale.PaymentScreenPaymentLines"
+       t-inherit-mode="extension"
+       owl="1">
+
+
+        <xpath expr="//t[@t-if='line.selected']//span[hasclass('payment-name')]"
+               position="after">
+            <t t-if="line.converted_currency">
+                <span class="payment-currency ms-2">
+                    (<t t-esc="env.utils.formatCurrency(line.converted_currency.amount)"/>
+                    -
+                    <t t-esc="line.converted_currency.name"/>)
+                </span>
+            </t>
+        </xpath>
+        <xpath expr="//t[@t-else='']//div[hasclass('payment-amount')]"
+               position="before">
+            <t t-if="line.converted_currency">
+                <span class="payment-currency ms-2">
+                    (<t t-esc="env.utils.formatCurrency(line.converted_currency.amount)"/>
+                    -
+                    <t t-esc="line.converted_currency.name"/>)
+                </span>
+            </t>
+        </xpath>
+    </t>
+
+    <t t-name="POS_multi_currency.OrderReceipt"
+       t-inherit="point_of_sale.OrderReceipt"
+       t-inherit-mode="extension"
+       owl="1">
+        <xpath expr="//div[contains(@class, 'paymentlines')]" position="replace">
+            <div class="paymentlines" t-foreach="props.data.paymentlines" t-as="line" t-key="line_index">
+                <t t-esc="line.name" />
+                <span t-esc="props.formatCurrency(line.amount, false)" class="pos-receipt-right-align"/>
+                <t t-if="line.converted_currency">
+                    <span class="converted-amount d-block ms-3">
+                        (   <t t-esc="props.formatCurrency(line.converted_currency.amount,false)"/>
+                            -
+                            <t t-esc="line.converted_currency.name"/>
+                         )
+                    </span>
+                </t>
+           </div>
+        </xpath>
+    </t>
+
+</templates>
